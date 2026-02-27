@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply box-border;
+}
+
+body {
+  @apply bg-gradient-to-br from-slate-900 via-gray-900 to-black text-gray-100;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-600;
+}
+
+/* Range input styling */
+input[type='range'] {
+  @apply w-full h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer;
+  background: linear-gradient(to right, #3b82f6, #3b82f6);
+  background-size: 0% 100%;
+  background-position: left;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 rounded-full bg-blue-500 cursor-pointer transition hover:bg-blue-400 shadow-lg;
+}
+
+input[type='range']::-moz-range-thumb {
+  @apply w-4 h-4 rounded-full bg-blue-500 cursor-pointer transition hover:bg-blue-400 border-0 shadow-lg;
+}
+
+/* Premium glass effect */
+.glass {
+  @apply bg-white/10 backdrop-blur-md;
+}
+
+.container {
+  @apply max-w-5xl mx-auto p-4;
+}

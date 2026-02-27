@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./ugc_prompt_gen.db
+      - CORS_ORIGINS=http://localhost:5173
+      - DEFAULT_API_KEY=ugc-dev-key-change-me
+      - DEFAULT_WORKSPACE_NAME=Default Workspace
+      - DEFAULT_MONTHLY_PROMPT_LIMIT=500
+      - DEFAULT_MONTHLY_REQUEST_LIMIT=100
+    volumes:
+      - ./backend:/app/backend
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app/frontend
